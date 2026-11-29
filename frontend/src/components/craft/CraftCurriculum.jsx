@@ -186,7 +186,7 @@ export default function CraftCurriculum({ onReserve }) {
                 src={takeHomeImage}
                 alt="What you take home: a flower bouquet, a flower key chain and a blind gift"
                 className="block h-auto w-full"
-                style={{ aspectRatio: "4 / 5", objectFit: "cover" }}
+                style={{ aspectRatio: "4 / 5", objectFit: "cover" }}\n                onError={(e) => { e.currentTarget.style.display = "none"; }}
               />
             </motion.div>
 
