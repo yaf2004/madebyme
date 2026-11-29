@@ -184,7 +184,7 @@ export default function CraftCurriculum({ onReserve }) {
             >
               <img
                 src={takeHomeImage}
-                alt="What you take home: a flower bouquet, a mini perfume, a flower key chain and a blind gift"
+                alt="What you take home: a flower bouquet, a flower key chain and a blind gift"
                 className="block h-auto w-full"
                 style={{ aspectRatio: "4 / 5", objectFit: "cover" }}
               />
