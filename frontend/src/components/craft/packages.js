@@ -64,7 +64,7 @@ export const ticketIncludes = [
 ];
 
 // What you'll take home — shown with one photo (public/takehome/take-home.jpg)
-export const takeHomeImage = "/takehome/take-home.jpg";
+export const takeHomeImage = "/event-poster.webp";
 export const takeHome = [
   { id: "bouquet",  name: "Flower bouquet",  note: "Lilies & peonies, wrapped in the colours you picked" },
   { id: "keychain", name: "Flower key chain", note: "A tiny tulip bouquet to carry everywhere" },
