@@ -22,7 +22,6 @@ function load() {
     const picks = fit(
       (Array.isArray(data.picks) ? data.picks : []).map((p) => ({
         bouquet: findColorway("bouquet", p?.bouquet) ? p.bouquet : null,
-        scent: findColorway("scent", p?.scent) ? p.scent : null,
       })),
       seats
     );
@@ -78,7 +77,6 @@ export function CartProvider({ children }) {
   const value = useMemo(() => {
     const countOf = (product) => picks.filter((p) => p[product]).length;
     const bouquets = countOf("bouquet");
-    const scents = countOf("scent");
 
     // Aggregated per colour — [{ product, variantId, qty }] — what the RSVP + admin need to prepare.
     const items = [];
