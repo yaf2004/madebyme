@@ -60,7 +60,6 @@ export const ticketIncludes = [
   "Both crafting activities",
   "Refreshment — se_ne chai",
   "Games, music & karaoke",
-  "Mini perfume in the scent you pick",
   "Blind gift from Made by Me",
 ];
 
@@ -69,6 +68,5 @@ export const takeHomeImage = "/takehome/take-home.jpg";
 export const takeHome = [
   { id: "bouquet",  name: "Flower bouquet",  note: "Lilies & peonies, wrapped in the colours you picked" },
   { id: "keychain", name: "Flower key chain", note: "A tiny tulip bouquet to carry everywhere" },
-  { id: "perfume",  name: "Mini perfume",     note: "A roll-on scent to finish your bouquet" },
   { id: "gift",     name: "Blind gift",       note: "A mystery surprise from Made by Me" },
 ];
