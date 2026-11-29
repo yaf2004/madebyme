@@ -23,7 +23,7 @@ function Row({ product, variantId, onRemove }) {
         <ProductArt product={product} colorway={cw} className={"h-12 w-10"} />
       </div>
       <div className="min-w-0 flex-1">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.18em]" style={{ color: "rgba(64,43,36,0.5)" }}>{product === "scent" ? "Perfume scent" : "Bouquet colour"}</p>
+        <p className="text-[10px] font-semibold uppercase tracking-[0.18em]" style={{ color: "rgba(64,43,36,0.5)" }}>Bouquet colour</p>
         <p className="font-display truncate text-lg leading-tight" style={{ color: TOBAGO }}>{cw.name}</p>
       </div>
       <button type="button" onClick={onRemove} aria-label={`Remove ${cw.name}`}
@@ -129,7 +129,6 @@ export default function CartDrawer() {
                 </div>
                 <div className="space-y-2">
                   <Row product="bouquet" variantId={p.bouquet} onRemove={() => unpick(i, "bouquet")} />
-                  <Row product="scent" variantId={p.scent} onRemove={() => unpick(i, "scent")} />
                 </div>
               </section>
             ))}
