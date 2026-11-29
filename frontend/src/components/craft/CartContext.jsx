@@ -2,12 +2,12 @@ import React, { createContext, useCallback, useContext, useEffect, useMemo, useS
 import { findColorway, PRODUCTS } from "./colorways";
 
 // The "cart" is the guest's colour picks. Strict rule of the workshop:
-// every ticket = exactly ONE scented bouquet colour + exactly ONE scent.
+// every ticket = exactly ONE bouquet colour.
 // Picks are stored per ticket, so a ticket can never hold more than one colour of each.
 
 const STORAGE_KEY = "mbm-lily-cart-v2";
 const MAX_SEATS = 10;
-const blank = () => ({ bouquet: null, scent: null });
+const blank = () => ({ bouquet: null });
 const fit = (picks, seats) => Array.from({ length: seats }, (_, i) => picks[i] || blank());
 
 const CartContext = createContext(null);
@@ -93,12 +93,12 @@ export function CartProvider({ children }) {
       name: findColorway(i.product, i.variantId)?.name || i.variantId,
       qty: i.qty,
     }));
-    const ticketDone = (i) => !!(picks[i]?.bouquet && picks[i]?.scent);
+    const ticketDone = (i) => !!picks[i]?.bouquet;
 
     return {
       seats, picks, setSeats, pick, unpick, clear, countOf, items, selections,
-      bouquets, scents, total: bouquets + scents, ticketDone,
-      complete: picks.every((p) => p.bouquet && p.scent),
+      bouquets, total: bouquets, ticketDone,
+      complete: picks.every((p) => p.bouquet),
       activeTicket, setActiveTicket,
       open, setOpen, maxSeats: MAX_SEATS,
     };
