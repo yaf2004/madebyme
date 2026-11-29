@@ -71,7 +71,7 @@ export default function Admin() {
   // Prep list — what to prepare, from every RSVP that isn't declined
   const prep = { bouquet: {} };
   rsvps.filter((r) => r.status !== "declined").forEach((r) =>
-    parsePicks(r).forEach((p) => {
+    parsePicks(r).filter((p) => p.product === "bouquet").forEach((p) => {
       if (!prep[p.product]) return;
       prep[p.product][p.name] = (prep[p.product][p.name] || 0) + p.qty;
     })
@@ -216,11 +216,11 @@ export default function Admin() {
                       )}
                     </td>
                     <td className="px-4 py-3" style={{ minWidth: "180px" }}>
-                      {parsePicks(r).length === 0 ? (
+                      {parsePicks(r).filter((p) => p.product === "bouquet").length === 0 ? (
                         <p className="text-xs" style={{ color: "rgba(64,43,36,0.4)" }}>—</p>
                       ) : (
                         <ul className="space-y-0.5 text-xs leading-relaxed" style={{ color: "rgba(64,43,36,0.75)" }}>
-                          {parsePicks(r).map((p) => (
+                          {parsePicks(r).filter((p) => p.product === "bouquet").map((p) => (
                             <li key={p.product + p.variant_id}>
                               <span style={{ color: "rgba(64,43,36,0.45)" }}>Bouquet:</span> {p.name} × {p.qty}
                             </li>
