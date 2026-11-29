@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Check, Minus, Plus, ShoppingBag } from "lucide-react";
 import { useCart } from "./CartContext";
-import { colorways, findColorway, PRODUCTS } from "./colorways";
+import { colorways } from "./colorways";
 import { ProductArt } from "./ColorArt";
 
 const FUCHSIA = "#A93A60";
@@ -29,7 +29,7 @@ export { Stepper };
 
 /* One swipeable slide: a single colourway with a "choose" button. */
 function Slide({ product, colorway, chosen, ticketLabel, onChoose }) {
-  const label = product === "scent" ? `${colorway.name} scent` : `${colorway.name} bouquet`;
+  const label = `${colorway.name} bouquet`;
   return (
     <article
       className="flex w-[78%] max-w-[340px] shrink-0 snap-center flex-col overflow-hidden rounded-3xl bg-white"
@@ -40,10 +40,10 @@ function Slide({ product, colorway, chosen, ticketLabel, onChoose }) {
       }}
       aria-label={label}
     >
-      <div className={`relative flex items-center justify-center overflow-hidden ${product === "scent" ? "aspect-[3/4]" : "aspect-[4/5]"}`} style={{ backgroundColor: colorway.bg }}>
-        {product === "scent" ? (
+      <div className="relative flex aspect-[4/5] items-center justify-center overflow-hidden" style={{ backgroundColor: colorway.bg }}>
+        {(
           <img src={colorway.image} alt={`${colorway.name} — ${colorway.note}`} className="h-full w-full object-cover" draggable={false} />
-        ) : (
+        )}
           <>
             <div className="lily-pattern-white pointer-events-none absolute inset-0" style={{ opacity: 0.35 }} />
             <ProductArt product={product} colorway={colorway} className="relative h-[86%] w-[86%] drop-shadow-lg" />
@@ -59,7 +59,7 @@ function Slide({ product, colorway, chosen, ticketLabel, onChoose }) {
       <div className="flex flex-1 flex-col p-5">
         <h4 className="font-display text-2xl leading-tight" style={{ color: TOBAGO, fontWeight: 500 }}>{colorway.name}</h4>
         <p className="mt-1 text-xs leading-relaxed" style={{ color: "rgba(64,43,36,0.65)" }}>{colorway.note}</p>
-        {product === "bouquet" && (
+        {(
           <div className="mt-3 flex items-center gap-1.5" aria-hidden="true">
             {colorway.swatches.map((c) => (
               <span key={c} className="h-5 w-5 rounded-full" style={{ backgroundColor: c, border: "1.5px solid rgba(64,43,36,0.15)" }} />
@@ -75,7 +75,7 @@ function Slide({ product, colorway, chosen, ticketLabel, onChoose }) {
             ? { backgroundColor: "#8E9A82", color: "#fff" }
             : { backgroundColor: FUCHSIA, color: "#F8F3ED" }}
         >
-          {chosen ? <><Check className="h-4 w-4" /> Chosen</> : product === "scent" ? "Choose this scent" : "Choose this colour"}
+          {chosen ? <><Check className="h-4 w-4" /> Chosen</> : "Choose this colour"}
         </button>
       </div>
     </article>
@@ -169,13 +169,10 @@ export default function ColorPicker({ onReserve }) {
   const ticket = Math.min(activeTicket, seats - 1);
   const mine = picks[ticket] || {};
   const done = ticketDone(ticket);
-  const nextOpen = picks.findIndex((p, i) => i !== ticket && !(p.bouquet && p.scent));
+  const nextOpen = picks.findIndex((p, i) => i !== ticket && !p.bouquet);
 
   const choose = (id) => {
     pick(ticket, product, id);
-    // Move on to the other product if that one is still empty for this ticket.
-    const other = product === "bouquet" ? "scent" : "bouquet";
-    if (!mine[other]) setTimeout(() => setProduct(other), 450);
   };
 
   const tab = (active) => ({
@@ -195,13 +192,12 @@ export default function ColorPicker({ onReserve }) {
           transition={{ duration: 0.7 }}
           className="mb-10 text-center"
         >
-          <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.45em]" style={{ color: FUCHSIA }}>Pick your palette &amp; scent</p>
+          <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.45em]" style={{ color: FUCHSIA }}>Pick your bouquet colour</p>
           <h2 className="font-display leading-[1.05]" style={{ color: TOBAGO, fontSize: "clamp(2.2rem, 5.5vw, 3.8rem)", fontWeight: 500 }}>
-            Choose your <em>colour &amp; scent</em>
+            Choose your <em>bouquet colour</em>
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed" style={{ color: "rgba(64,43,36,0.7)" }}>
-            Each ticket gets <strong>one bouquet colour</strong> and <strong>one scent</strong> for your mini perfume. Swipe through,
-            tap the one you love, and we'll prepare it in advance.
+            Each ticket gets <strong>one bouquet colour</strong>. Swipe through, tap the one you love, and we'll prepare it in advance.
           </p>
 
           <div className="mt-6 inline-flex items-center gap-4 rounded-full bg-white px-5 py-2.5" style={{ border: "1.5px solid #EBCFCB" }}>
@@ -239,7 +235,7 @@ export default function ColorPicker({ onReserve }) {
         </div>
 
         <p className="mb-1 text-center text-xs" style={{ color: "rgba(64,43,36,0.6)" }}>
-          Choosing for <strong>Ticket {ticket + 1}</strong> · only one {product === "bouquet" ? "bouquet colour" : "scent"} per ticket — tap another to swap
+          Choosing for <strong>Ticket {ticket + 1}</strong> · only one bouquet colour per ticket — tap another to swap
         </p>
 
         <Carousel
