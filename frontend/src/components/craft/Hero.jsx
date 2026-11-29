@@ -67,7 +67,7 @@ export default function Hero({ onReserve, onColours }) {
               />
             </div>
             <span className="text-xs font-medium uppercase tracking-[0.3em]" style={{ color: "#402B24" }}>
-              Made by Me Crafts with Sene Tea
+              Made by Me Crafts with se_ne chai
             </span>
           </motion.div>
 
@@ -96,7 +96,7 @@ export default function Hero({ onReserve, onColours }) {
             >
               Make Your
               <br />
-              <span style={{ fontStyle: "italic", color: "#A93A60" }}>Scented Bouquet</span>
+              <span style={{ fontStyle: "italic", color: "#A93A60" }}>Flower Bouquet</span>
             </h1>
 
             <div className="mx-auto my-7 flex items-center justify-center gap-4">
@@ -106,7 +106,7 @@ export default function Hero({ onReserve, onColours }) {
             </div>
 
             <p className="mx-auto max-w-md text-sm leading-relaxed md:text-base" style={{ color: "#402B24" }}>
-              Lilies, peonies & a little perfume in the scent you pick — plus a miniature bouquet key chain to take home.
+              Make a flower bouquet with lilies and peonies, plus a miniature bouquet key chain to take home.
             </p>
 
             <div className="mt-6 flex items-center justify-center gap-2" aria-hidden="true">

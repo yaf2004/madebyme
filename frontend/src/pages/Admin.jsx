@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from "react";
 import { Check, X, Clock, RefreshCw, Eye, Download } from "lucide-react";
 
-const PRODUCT_LABEL = { bouquet: "Scented bouquet", scent: "Perfume scent" };
+const PRODUCT_LABEL = { bouquet: "Flower bouquet" };
 const parsePicks = (r) => { try { return JSON.parse(r.color_selections || "[]"); } catch { return []; } };
-const picksText = (r) => parsePicks(r).map((p) => `${PRODUCT_LABEL[p.product] || p.product}: ${p.name} x${p.qty}`).join(" | ");
+const picksText = (r) => parsePicks(r).filter((p) => p.product === "bouquet").map((p) => `${PRODUCT_LABEL[p.product]}: ${p.name} x${p.qty}`).join(" | ");
 
 const API = import.meta.env.VITE_API_URL || "/api";
 
@@ -69,9 +69,9 @@ export default function Admin() {
   const filtered = filter === "all" ? rsvps : rsvps.filter((r) => r.status === filter);
   const counts = { all: rsvps.length, pending: rsvps.filter(r=>r.status==="pending").length, confirmed: rsvps.filter(r=>r.status==="confirmed").length, declined: rsvps.filter(r=>r.status==="declined").length };
   // Prep list — what to prepare, from every RSVP that isn't declined
-  const prep = { bouquet: {}, scent: {} };
+  const prep = { bouquet: {} };
   rsvps.filter((r) => r.status !== "declined").forEach((r) =>
-    parsePicks(r).forEach((p) => {
+    parsePicks(r).filter((p) => p.product === "bouquet").forEach((p) => {
       if (!prep[p.product]) return;
       prep[p.product][p.name] = (prep[p.product][p.name] || 0) + p.qty;
     })
@@ -83,7 +83,7 @@ export default function Admin() {
       <div className="flex min-h-screen items-center justify-center px-6" style={{ backgroundColor: "#402B24" }}>
         <div className="w-full max-w-sm text-center">
           <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.45em]" style={{ color: "#DBA1A3" }}>Admin</p>
-          <h1 className="font-display mb-8 text-4xl" style={{ color: "#F8F3ED", fontStyle: "italic" }}>Lily Workshop RSVPs</h1>
+          <h1 className="font-display mb-8 text-4xl" style={{ color: "#F8F3ED", fontStyle: "italic" }}>Flower Workshop RSVPs</h1>
           <input
             type="password"
             placeholder="Enter admin password"
@@ -216,13 +216,13 @@ export default function Admin() {
                       )}
                     </td>
                     <td className="px-4 py-3" style={{ minWidth: "180px" }}>
-                      {parsePicks(r).length === 0 ? (
+                      {parsePicks(r).filter((p) => p.product === "bouquet").length === 0 ? (
                         <p className="text-xs" style={{ color: "rgba(64,43,36,0.4)" }}>—</p>
                       ) : (
                         <ul className="space-y-0.5 text-xs leading-relaxed" style={{ color: "rgba(64,43,36,0.75)" }}>
-                          {parsePicks(r).map((p) => (
+                          {parsePicks(r).filter((p) => p.product === "bouquet").map((p) => (
                             <li key={p.product + p.variant_id}>
-                              <span style={{ color: "rgba(64,43,36,0.45)" }}>{p.product === "bouquet" ? "Bouquet" : "Scent"}:</span> {p.name} × {p.qty}
+                              <span style={{ color: "rgba(64,43,36,0.45)" }}>Bouquet:</span> {p.name} × {p.qty}
                             </li>
                           ))}
                         </ul>

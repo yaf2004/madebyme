@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/create-admin-entry.js && node scripts/decode-event-poster.js",
     "preview": "vite preview"
   },
   "dependencies": {

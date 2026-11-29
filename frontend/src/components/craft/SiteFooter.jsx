@@ -34,7 +34,7 @@ export default function SiteFooter() {
               </p>
               <p className="flex items-center gap-2">
                 <Coffee className="h-4 w-4 shrink-0" style={{ color: CORAL }} />
-                Tea by {eventDetails.drinkPartner}
+                Refreshments by {eventDetails.drinkPartner}
               </p>
               <p className="flex items-center gap-2">
                 <Heart className="h-4 w-4 shrink-0" style={{ color: CORAL }} />

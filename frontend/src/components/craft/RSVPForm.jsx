@@ -6,7 +6,7 @@ import { eventDetails, ticketIncludes } from "./packages";
 import { useCart } from "./CartContext";
 import { findColorway, PRODUCTS } from "./colorways";
 
-const WORKSHOP_ITEMS = "Flower Bouquet + Key Chain + Mini Perfume";
+const WORKSHOP_ITEMS = "Flower Bouquet + Key Chain";
 
 export default function RSVPForm() {
   const cart = useCart();
@@ -46,8 +46,8 @@ export default function RSVPForm() {
     try {
       const { file_url } = await api.upload.file(file);
       set("payment_screenshot_url", file_url);
-    } catch {
-      setError("Upload failed — try the payment link option instead.");
+    } catch (err) {
+      setError(err?.message || "Upload failed. Please try again or use the payment link option.");
     } finally {
       setUploading(false);
     }
@@ -64,7 +64,7 @@ export default function RSVPForm() {
     }
 
     if (!cart.complete) {
-      setError(`Please choose a bouquet colour and a perfume scent for every ticket — one of each (you have ${cart.bouquets} of ${seats} bouquet colours and ${cart.scents} of ${seats} scents).`);
+      setError(`Please choose one bouquet colour for every ticket (you have ${cart.bouquets} of ${seats} selected).`);
       return;
     }
 
@@ -121,7 +121,7 @@ export default function RSVPForm() {
           <p className="mt-4 text-sm leading-relaxed" style={{ color: "rgba(64,43,36,0.65)" }}>
             We've reserved <strong style={{ color: "#402B24" }}>{seats} spot{seats > 1 ? "s" : ""}</strong> for{" "}
             <strong style={{ color: "#402B24" }}>{guestNames.join(", ")}</strong> for{" "}
-            <strong style={{ color: "#402B24" }}>Make Your Scented Bouquet</strong>.
+            <strong style={{ color: "#402B24" }}>Make Your Flower Bouquet</strong>.
           </p>
           {submittedPicks.length > 0 && (
             <ul className="mx-auto mt-5 max-w-xs space-y-1 rounded-2xl bg-white p-4 text-left text-sm" style={{ border: "1.5px solid #F1D7D6", color: "#402B24" }}>
@@ -134,7 +134,7 @@ export default function RSVPForm() {
             </ul>
           )}
           <p className="mt-4 text-sm leading-relaxed" style={{ color: "rgba(64,43,36,0.6)" }}>
-            Your ticket covers the crafts, refreshment from Sene, games & karaoke and a blind gift. See you there! 🌸
+            Your ticket covers the crafts, refreshment from se_ne chai, games & karaoke and a blind gift. See you there! 🌸
           </p>
           <p className="mt-5 text-xs uppercase tracking-[0.25em]" style={{ color: "#A93A60" }}>
             {eventDetails.date} · {eventDetails.venue}
@@ -160,7 +160,7 @@ export default function RSVPForm() {
           </h2>
           <p className="mt-3 text-sm" style={{ color: "rgba(64,43,36,0.55)" }}>
             One ticket ({eventDetails.entranceFee.toLocaleString()} {eventDetails.currency}) covers <strong style={{ color: "#A93A60" }}>everything</strong> — both activities,
-            <br />refreshment from Sene, games & karaoke and a blind gift from Made by Me.
+            <br />refreshment from se_ne chai, games & karaoke and a blind gift from Made by Me.
           </p>
         </div>
 
@@ -196,7 +196,7 @@ export default function RSVPForm() {
                   <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.25em]" style={{ color: "rgba(64,43,36,0.45)" }}>Your picks</p>
                   {cart.items.length === 0 ? (
                     <button type="button" onClick={goToColours} className="focus-craft text-xs underline underline-offset-4" style={{ color: "#A93A60" }}>
-                      Choose your colour & scent →
+                      Choose your bouquet colour →
                     </button>
                   ) : (
                     <ul className="space-y-1 text-xs" style={{ color: "rgba(64,43,36,0.75)" }}>
@@ -292,8 +292,8 @@ export default function RSVPForm() {
                 Your picks <span style={{ color: "#A93A60" }}>*</span>
               </p>
               <div className="rounded-2xl p-4" style={{ backgroundColor: "rgba(64,43,36,0.03)", border: "1px solid rgba(64,43,36,0.12)" }}>
-                {["bouquet", "scent"].map((p) => {
-                  const n = p === "bouquet" ? cart.bouquets : cart.scents;
+                {["bouquet"].map((p) => {
+                  const n = cart.bouquets;
                   const ok = n === seats;
                   const rows = cart.items.filter((i) => i.product === p);
                   return (
@@ -314,7 +314,7 @@ export default function RSVPForm() {
                 })}
                 <div className="mt-2 flex flex-wrap items-center gap-4 pt-3" style={{ borderTop: "1px solid rgba(64,43,36,0.1)" }}>
                   <button type="button" onClick={goToColours} className="focus-craft text-xs font-semibold uppercase tracking-[0.18em] underline underline-offset-4" style={{ color: "#A93A60" }}>
-                    {cart.items.length ? "Change picks" : "Choose colour & scent"}
+                    {cart.items.length ? "Change picks" : "Choose bouquet colour"}
                   </button>
                   <button type="button" onClick={() => cart.setOpen(true)} className="focus-craft text-xs font-medium uppercase tracking-[0.18em]" style={{ color: "rgba(64,43,36,0.6)" }}>
                     Open cart
@@ -322,7 +322,7 @@ export default function RSVPForm() {
                 </div>
               </div>
               <p className="mt-2 text-xs" style={{ color: "rgba(64,43,36,0.5)" }}>
-                One bouquet colour and one perfume scent per ticket — so we can prepare everything in advance.
+                Choose one bouquet colour per ticket so we can prepare everything in advance.
               </p>
             </div>
 
@@ -404,7 +404,7 @@ export default function RSVPForm() {
 
             {/* Notes */}
             <Field label="Notes (optional)">
-              <textarea rows={3} value={form.message} onChange={(e) => set("message", e.target.value)} className="craft-input resize-none" placeholder="Seating with friends, allergies to flowers or scents, anything else..." />
+              <textarea rows={3} value={form.message} onChange={(e) => set("message", e.target.value)} className="craft-input resize-none" placeholder="Seating with friends, anything else..." />
             </Field>
 
             {error && (

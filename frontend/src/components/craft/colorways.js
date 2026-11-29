@@ -8,8 +8,7 @@
 // ─────────────────────────────────────────────────────────────
 
 export const PRODUCTS = {
-  bouquet:  { id: "bouquet",  label: "Scented Bouquet", plural: "Scented Bouquets" },
-  scent:    { id: "scent",    label: "Mini Perfume Scent", plural: "Perfume Scents" },
+  bouquet:  { id: "bouquet",  label: "Flower Bouquet", plural: "Flower Bouquets" },
 };
 
 const BG = ["#DDE1D4", "#EFE2D2", "#E3E6DA", "#F1D7D6", "#EADFD2", "#DCE0D1"]; // soft panel tints behind the photos
@@ -29,25 +28,7 @@ export const bouquetColorways = make("bouquet", [
   ["tangerine-orange", "Tangerine Orange", "Bright orange lily with white peonies",["#F26A1B", "#FFFFFF", "#F4B9A3"]],
 ]);
 
-// Mini-perfume scents. Each uses a poster image from public/scents/<id>.webp
-// (the poster already shows the name, scent category and description).
-export const scentColorways = [
-  ["my-way",         "My Way",              "White Floral",                  ["#E0BDEB"]],
-  ["libre",          "Libre",               "Aromatic Floral",               ["#A9B4E8"]],
-  ["pleasures",      "Pleasures",           "Fresh Floral",                  ["#B5CDB5"]],
-  ["pink-chiffon",   "Pink Chiffon",        "Fruity Floral",                 ["#E8B864"]],
-  ["pure-seduction", "Pure Seduction",      "Fruity Floral",                 ["#D88C95"]],
-  ["rihanna-riri",   "Rihanna Riri",        "Fruity Floral",                 ["#F0A58A"]],
-  ["jadore",         "J'adore",             "Fruity Floral",                 ["#C9A8E8"]],
-  ["chance-chanel",  "Chance Chanel",       "Fruity Floral",                 ["#A8E8CB"]],
-  ["gucci-flora",    "Gucci Flora",         "Floral Fruity",                 ["#F2C4AE"]],
-  ["good-girl",      "Good Girl",           "Sweet Amber / Gourmand",        ["#F5E3A0"]],
-].map(([id, name, note, swatches]) => ({
-  id, name, note, swatches, bg: "#000000",
-  image: `/scents/${id}.webp`,
-}));
-
-export const colorways = { bouquet: bouquetColorways, scent: scentColorways };
+export const colorways = { bouquet: bouquetColorways };
 
 export function findColorway(product, id) {
   return (colorways[product] || []).find((c) => c.id === id);

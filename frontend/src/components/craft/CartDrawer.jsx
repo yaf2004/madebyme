@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from "react";
 import { ShoppingBag, X, Check, Trash2 } from "lucide-react";
 import { useCart } from "./CartContext";
 import { Stepper } from "./ColorPicker";
-import { findColorway, PRODUCTS } from "./colorways";
+import { findColorway } from "./colorways";
 import { ProductArt } from "./ColorArt";
 
 const FUCHSIA = "#A93A60";
@@ -13,17 +13,17 @@ function Row({ product, variantId, onRemove }) {
   if (!cw) {
     return (
       <div className="flex items-center justify-between rounded-2xl px-3 py-3 text-sm" style={{ backgroundColor: "rgba(64,43,36,0.04)", color: "rgba(64,43,36,0.55)" }}>
-        <span>{product === "scent" ? "Perfume scent" : "Bouquet colour"}</span><span>Not chosen yet</span>
+        <span>{"Bouquet colour"}</span><span>Not chosen yet</span>
       </div>
     );
   }
   return (
     <div className="flex items-center gap-3 rounded-2xl bg-white p-2.5" style={{ border: "1.5px solid #F1D7D6" }}>
       <div className="flex h-14 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl" style={{ backgroundColor: cw.bg }}>
-        <ProductArt product={product} colorway={cw} className={product === "scent" ? "h-full w-full" : "h-12 w-10"} />
+        <ProductArt product={product} colorway={cw} className={"h-12 w-10"} />
       </div>
       <div className="min-w-0 flex-1">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.18em]" style={{ color: "rgba(64,43,36,0.5)" }}>{product === "scent" ? "Perfume scent" : "Bouquet colour"}</p>
+        <p className="text-[10px] font-semibold uppercase tracking-[0.18em]" style={{ color: "rgba(64,43,36,0.5)" }}>Bouquet colour</p>
         <p className="font-display truncate text-lg leading-tight" style={{ color: TOBAGO }}>{cw.name}</p>
       </div>
       <button type="button" onClick={onRemove} aria-label={`Remove ${cw.name}`}
@@ -54,7 +54,7 @@ export function CartButton() {
 }
 
 export default function CartDrawer() {
-  const { open, setOpen, seats, setSeats, maxSeats, picks, unpick, ticketDone, setActiveTicket, bouquets, scents, complete, total, clear } = useCart();
+  const { open, setOpen, seats, setSeats, maxSeats, picks, unpick, ticketDone, setActiveTicket, complete, total, clear } = useCart();
   const closeRef = useRef(null);
 
   useEffect(() => {
@@ -82,8 +82,8 @@ export default function CartDrawer() {
 
   let hint = "Your colours are saved — add them to your RSVP.";
   if (!complete) {
-    const todo = picks.map((p, i) => (p.bouquet && p.scent ? null : i + 1)).filter(Boolean);
-    hint = `Each ticket needs one bouquet colour and one perfume scent — still to choose: ticket${todo.length > 1 ? "s" : ""} ${todo.join(", ")}.`;
+    const todo = picks.map((p, i) => (p.bouquet ? null : i + 1)).filter(Boolean);
+    hint = `Each ticket needs one bouquet colour — still to choose: ticket${todo.length > 1 ? "s" : ""} ${todo.join(", ")}.`;
   }
 
   return (
@@ -116,7 +116,7 @@ export default function CartDrawer() {
             <span className="text-[11px] font-semibold uppercase tracking-[0.22em]" style={{ color: "rgba(64,43,36,0.6)" }}>Tickets</span>
             <Stepper value={seats} max={maxSeats} label="tickets" onChange={setSeats} />
           </div>
-          <p className="mt-2 text-xs" style={{ color: "rgba(64,43,36,0.6)" }}>One bouquet colour + one perfume scent per ticket.</p>
+          <p className="mt-2 text-xs" style={{ color: "rgba(64,43,36,0.6)" }}>One bouquet colour per ticket.</p>
 
           <div className="mt-5 space-y-4">
             {picks.map((p, i) => (
@@ -129,7 +129,6 @@ export default function CartDrawer() {
                 </div>
                 <div className="space-y-2">
                   <Row product="bouquet" variantId={p.bouquet} onRemove={() => unpick(i, "bouquet")} />
-                  <Row product="scent" variantId={p.scent} onRemove={() => unpick(i, "scent")} />
                 </div>
               </section>
             ))}
