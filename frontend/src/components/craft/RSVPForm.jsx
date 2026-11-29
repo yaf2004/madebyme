@@ -160,7 +160,7 @@ export default function RSVPForm() {
           </h2>
           <p className="mt-3 text-sm" style={{ color: "rgba(64,43,36,0.55)" }}>
             One ticket ({eventDetails.entranceFee.toLocaleString()} {eventDetails.currency}) covers <strong style={{ color: "#A93A60" }}>everything</strong> — both activities,
-            <br />refreshment from Sene, games & karaoke and a blind gift from Made by Me.
+            <br />refreshment from se_ne chai, games & karaoke and a blind gift from Made by Me.
           </p>
         </div>
 
