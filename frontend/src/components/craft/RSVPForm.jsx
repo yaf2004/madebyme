@@ -134,7 +134,7 @@ export default function RSVPForm() {
             </ul>
           )}
           <p className="mt-4 text-sm leading-relaxed" style={{ color: "rgba(64,43,36,0.6)" }}>
-            Your ticket covers the crafts, refreshment from Sene, games & karaoke and a blind gift. See you there! 🌸
+            Your ticket covers the crafts, refreshment from se_ne chai, games & karaoke and a blind gift. See you there! 🌸
           </p>
           <p className="mt-5 text-xs uppercase tracking-[0.25em]" style={{ color: "#A93A60" }}>
             {eventDetails.date} · {eventDetails.venue}
