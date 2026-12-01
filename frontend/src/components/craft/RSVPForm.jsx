@@ -100,8 +100,8 @@ export default function RSVPForm() {
       setSubmittedPicks(cart.selections);
       cart.clear();
       setSubmitted(true);
-    } catch {
-      setError("Something went wrong. Please try again or DM us on Instagram.");
+    } catch (err) {
+      setError(err?.message || "Something went wrong. Please try again or DM us on Instagram.");
     } finally {
       setSubmitting(false);
     }
