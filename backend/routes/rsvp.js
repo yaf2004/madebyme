@@ -16,7 +16,7 @@ const initPromise = pool.query(`
     color_selections TEXT
   )
 `).then(() => pool.query('CREATE INDEX IF NOT EXISTS rsvps_created_at_idx ON rsvps (created_at DESC)'));
-const PRODUCTS = ['bouquet', 'scent'];
+const PRODUCTS = ['bouquet'];
 function parseSelections(raw, seats) {
   let list;
   try { list = typeof raw === 'string' ? JSON.parse(raw) : raw; } catch { return { error: 'color_selections must be valid JSON.' }; }
@@ -29,7 +29,7 @@ function parseSelections(raw, seats) {
   }
   for (const product of PRODUCTS) {
     const total = clean.filter((item) => item.product === product).reduce((n, item) => n + item.qty, 0);
-    if (total !== seats) return { error: `Please choose ${seats} ${product === 'bouquet' ? 'bouquet colour' : 'perfume scent'}${seats > 1 ? 's' : ''} (one of each per ticket).` };
+    if (total !== seats) return { error: `Please choose ${seats} bouquet colour${seats > 1 ? 's' : ''} (one per ticket).` };
   }
   return { value: JSON.stringify(clean) };
 }
