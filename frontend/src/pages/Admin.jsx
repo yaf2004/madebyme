@@ -56,10 +56,10 @@ export default function Admin() {
   };
 
   const exportCSV = () => {
-    const headers = ["ID","Name","Email","Phone","Guests","Activities","Colours","Seats","Payment","Status","Date"];
+    const headers = ["ID","Name","Email","Phone","Guests","Activities","Colours","Seats","Notes","Payment","Status","Date"];
     const rows = rsvps.map((r) => [
       r.id, r.full_name, r.email, r.phone || "", r.guest_names || "",
-      r.selected_package, picksText(r), r.number_of_seats, r.payment_method, r.status, r.created_at
+      r.selected_package, picksText(r), r.number_of_seats, r.message || "", r.payment_method, r.status, r.created_at
     ]);
     const csv = [headers, ...rows].map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("\n");
     const blob = new Blob([csv], { type: "text/csv" });
@@ -195,14 +195,14 @@ export default function Admin() {
           <table className="w-full text-sm">
             <thead>
               <tr style={{ borderBottom: "1px solid #EBCFCB", backgroundColor: "#F8F3ED" }}>
-                {["#","Guests","Colours","Seats","Contact","Payment","Status","Date","Actions"].map((h) => (
+                {["#","Guests","Colours","Seats","Contact","Notes","Payment","Status","Date","Actions"].map((h) => (
                   <th key={h} className="px-4 py-3 text-left text-[11px] font-semibold uppercase tracking-wider" style={{ color: "rgba(64,43,36,0.45)", whiteSpace: "nowrap" }}>{h}</th>
                 ))}
               </tr>
             </thead>
             <tbody>
               {filtered.length === 0 ? (
-                <tr><td colSpan={9} className="py-16 text-center text-sm" style={{ color: "rgba(64,43,36,0.4)" }}>No RSVPs yet.</td></tr>
+                <tr><td colSpan={10} className="py-16 text-center text-sm" style={{ color: "rgba(64,43,36,0.4)" }}>No RSVPs yet.</td></tr>
               ) : filtered.map((r, i) => {
                 const st = STATUS_STYLES[r.status] || STATUS_STYLES.pending;
                 const Icon = st.icon;
@@ -232,6 +232,13 @@ export default function Admin() {
                     <td className="px-4 py-3" style={{ minWidth: "160px" }}>
                       <p className="text-xs" style={{ color: "rgba(64,43,36,0.7)" }}>{r.email}</p>
                       {r.phone && <p className="text-xs" style={{ color: "rgba(64,43,36,0.5)" }}>{r.phone}</p>}
+                    </td>
+                    <td className="px-4 py-3" style={{ minWidth: "200px", maxWidth: "280px" }}>
+                      {r.message?.trim() ? (
+                        <p className="text-xs whitespace-pre-wrap break-words" style={{ color: "rgba(64,43,36,0.75)" }}>{r.message}</p>
+                      ) : (
+                        <span className="text-xs" style={{ color: "rgba(64,43,36,0.3)" }}>—</span>
+                      )}
                     </td>
                     <td className="px-4 py-3">
                       {r.payment_screenshot_url ? (
